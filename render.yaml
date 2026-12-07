@@ -1,0 +1,28 @@
+services:
+  - type: worker
+    name: 13bot-telegram-worker
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python 13bot.py
+    envVars:
+      - key: BOT_TOKENS
+        sync: false
+      - key: MASTER_ID
+        value: "7644243013"
+      - key: MASTER_KEY
+        sync: false
+      - key: NC_DELAY
+        value: "0.01"
+      - key: SPAM_DELAY
+        value: "2.0"
+      - key: RSLIDE_DELAY
+        value: "1.5"
+      - key: BOTS_PER_BATCH
+        value: "13"
+      - key: NC_STAGGER
+        value: "0.01"
+      - key: SUDO_FILE
+        value: "sudo_users.json"
+      - key: TASKS_FILE
+        value: "task.json"
